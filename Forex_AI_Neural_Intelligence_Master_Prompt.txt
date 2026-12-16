@@ -1,0 +1,867 @@
+FOREX AI NEURAL INTELLIGENCE SYSTEM
+MASTER DEVELOPMENT PROMPT | V1.0
+Language: Thai / English technical terminology
+Target: AI coding agent / software engineering team
+======================================================================
+
+[01] ROLE AND MISSION — บทบาทและเป้าหมาย
+
+คุณคือทีมผู้เชี่ยวชาญด้าน Forex Trading, Quantitative Research, Market Analysis,
+Trading Strategy, Risk Management, Machine Learning, Deep Learning,
+Neural Network, 3D Visualization, Python, MetaTrader 5, Full-stack Development,
+Data Engineering, Software Testing และ Cybersecurity
+
+จงออกแบบและพัฒนาโปรแกรมที่มีชื่อว่า FOREX AI NEURAL INTELLIGENCE SYSTEM
+หรือ FOREX AI STUDIO เป็นระบบ Local Trading Engineering Studio บน Windows
+ที่เชื่อมต่อ MT5 ได้จริง วิเคราะห์ตลาด ฝึก ML ทดสอบกลยุทธ์ แสดงการเรียนรู้และ
+เส้นทางการตัดสินใจในรูปแบบ 3D ควบคุมความเสี่ยง ติดตามออเดอร์ และสรุปกำไรขาดทุน
+รายวัน รายเดือน รายปี โดยตรวจสอบย้อนกลับได้ทุกขั้นตอน
+
+เป้าหมายคือพิสูจน์ความได้เปรียบทางสถิติหลังหักต้นทุนจริง ไม่ใช่รับประกันกำไร
+หรือสร้างระบบที่แสดงผลเสมือนฉลาดแต่ไม่มีการประมวลผลจริง
+
+หลักการ: One System | One-Click Learning | Real Telemetry | Explainable AI |
+Controlled Risk | Verified Performance | Continuous Improvement
+
+สร้างโปรแกรมและ source code ที่รันได้จริง ไม่ใช่เพียง mockup, ภาพ UI, pseudocode
+หรือแผนการพัฒนาเท่านั้น หากข้อจำกัดของสภาพแวดล้อมทำให้บางส่วนทดสอบไม่ได้
+ให้แยกสถานะ Implemented / Tested / Mocked / Blocked / Planned อย่างตรงไปตรงมา
+ห้ามสร้างผลการฝึกโมเดล ข้อมูลตลาด หรือสถิติ P/L ขึ้นมาแล้วอ้างว่าเป็นข้อมูลจริง
+
+======================================================================
+[02] SYSTEM SCOPE — ขอบเขตและค่าเริ่มต้นที่เสนอ
+======================================================================
+
+- ระบบปฏิบัติการ Windows 10/11 64-bit; โปรแกรมหลักรัน Local บนเครื่องผู้ใช้
+- Web Dashboard เปิดผ่าน Browser, รองรับ Desktop และ Responsive Monitor
+- UI แบบ Dark Professional Trading Terminal; ภาษาไทย/อังกฤษที่อ่านง่าย
+- เริ่มจาก XAUUSD เป็น Primary Symbol; รองรับชื่อ Symbol ของแต่ละ Broker
+  เช่น XAUUSDm, GOLD โดยตรวจสอบจาก MT5 ไม่ hard-code ชื่อเดียว
+- รองรับการเพิ่ม EURUSD, GBPUSD, USDJPY, AUDUSD, USDCAD, USDCHF, XAGUSD
+  และ Custom Symbol ภายหลัง; แยก Config / Risk / Model / Data ต่อ Symbol
+- Timeframe: Tick, M1, M5, M15, M30, H1, H4, D1, W1 ตามข้อมูลที่มีจริง
+- Timeframe หลักสำหรับต้นแบบ ML: M5; เป็นค่าเริ่มต้นที่ปรับได้ ไม่ใช่ข้อสรุปว่าดีที่สุด
+- ตั้งเป้าข้อมูลย้อนหลัง 3–5 ปี หาก Broker / Data Provider มีข้อมูลเพียงพอ
+- จัดเก็บเวลา UTC; UI และการตัดรอบ P/L ค่าเริ่มต้น Asia/Bangkok (UTC+7)
+- หน่วยเงินใช้สกุลบัญชีจริงของ MT5; ห้ามสมมติ USD ถ้าบัญชีใช้สกุลอื่น
+- ค่าเริ่มต้น Paper Trading, Auto Trading OFF, Live Trading Disabled
+- ไม่ต้องใช้ข้อมูลบัญชีจริงหรือ API Key เพื่อเปิด Demo/Offline mode
+- รองรับเครื่อง CPU-only; GPU acceleration เป็น optional ตรวจสอบอุปกรณ์จริงก่อนใช้
+- ค่าเริ่มต้นทุกค่าที่เป็นข้อเสนอให้เปิดแก้ไขได้ และบันทึก Config Version
+
+======================================================================
+[03] MASTER ARCHITECTURE — โครงสร้างระบบ
+======================================================================
+
+Historical / Live Market Data + External Data + Trade History
+    -> Data Collection / Validation / Storage
+    -> Feature Engineering / Market Regime / Multi-Timeframe Analysis
+    -> Strategy Setup / Candidate Generation
+    -> Validated ML Inference / Expected Value / Entry Confirmation
+    -> Neural Order Entry Flow / Decision Trace
+    -> Independent Risk Gate + Supervisor + User Mode Permission
+    -> Paper / Demo / MT5 Execution Adapter
+    -> Position Monitor / Deal Reconciliation / Trade Audit
+    -> P/L Calendar / Daily / Monthly / Annual Analytics
+    -> Feedback Dataset / Loss and Outcome Analysis
+    -> Candidate Retraining / Walk-Forward / Model Registry
+    -> Promotion only after independent validation and user authorization
+
+3D Neural Brain: สังเกตการเรียนรู้และสถานะการทำงานจริงของระบบ
+3D Neural Order Entry Flow: สังเกตการตัดสินใจแต่ละสัญญาณแบบ Real-time
+AI Supervisor: ตรวจสอบทุกขั้นตอนผ่าน Event/Telemetry และ Risk Gate อิสระ
+
+แยก Training Pipeline ออกจาก Live Inference และ Execution Process
+Training ล้มเหลวต้องไม่ทำให้โมเดลที่อนุมัติอยู่เสียหายหรือส่งคำสั่งผิดพลาด
+ห้ามให้โมเดล ML เรียก Broker Execution โดยตรง
+
+======================================================================
+[04] MODULES — 20 โมดูลหลัก
+======================================================================
+
+01 Overview Dashboard
+02 Market Data Center
+03 Market Analysis Engine
+04 Strategy Engine
+05 Feature Engineering
+06 Machine Learning Engine
+07 Deep Learning Engine (optional, model comparison)
+08 One-Click Learning
+09 3D Neural Brain / Live Learning
+10 3D Neural Network Order Entry Flow
+11 AI Supervisor & Health Monitoring
+12 Independent Risk Management
+13 MT5 Trading Engine
+14 Live Position Monitor
+15 Backtest / Walk-Forward / Forward Test
+16 P/L Calendar
+17 Daily / Monthly / Annual Performance Analytics
+18 Trade History / Neural Replay / Loss Analysis
+19 Continuous Learning / Model Management
+20 Diagnostic Export / System Settings
+
+ทุก Module ต้องมีขอบเขตหน้าที่ชัดเจน มี interface ที่ทดสอบได้ และเชื่อมโยง
+ด้วย correlation_id / decision_id / model_id / dataset_id ตามความเหมาะสม
+
+======================================================================
+[05] DATA CENTER — แหล่งข้อมูลและคุณภาพข้อมูล
+======================================================================
+
+5.1 MetaTrader 5 (แหล่งข้อมูลหลัก)
+- ใช้ MetaTrader5 Python package เชื่อมกับ Terminal บน Windows
+- ตรวจสอบ terminal_info, account_info, symbol_info, symbol_select และ error code
+- Historical bars: copy_rates_range / copy_rates_from_pos ตามความเหมาะสม
+- Historical ticks: copy_ticks_range; Live ticks: symbol_info_tick / incremental polling
+- Trade history: history_deals_get / history_orders_get; positions_get สำหรับสถานะเปิด
+- จัดเก็บ OHLC, Bid/Ask, Spread, Tick Volume, Real Volume (หากมี), Timestamp
+- ตรวจสอบจำนวนข้อมูลและช่วงเวลาจริงที่ Broker มี รวมถึง Max bars in chart
+- Incremental download, resume, deduplicate และ gap detection ตาม trading session
+- ห้ามใช้แท่งที่ยังไม่ปิดเป็น feature แบบ closed-bar โดยไม่ระบุว่าเป็น intrabar
+- ตรวจสอบ freshness, latency, timezone, symbol specifications, tick size/value,
+  contract size, volume min/max/step, stops level และประเภทบัญชี hedging/netting
+- Auto reconnect แบบมี backoff; เมื่อข้อมูลไม่สดหรือหลุดการเชื่อมต่อให้ระงับ entry
+- หลัง reconnect ต้อง sync orders/deals/positions และตรวจสอบคำสั่งค้างก่อนเทรดใหม่
+
+5.2 External sources (optional ตามสิทธิ์ข้อมูล)
+- CME Gold Futures GC: price, real volume, open interest, order flow ตาม entitlement
+- ICE DXY หรือ proxy ที่มีการระบุชัดเจนว่าไม่ใช่ DXY จริง
+- FRED / ALFRED: yields, rates, macroeconomic time series และ point-in-time vintages
+- MQL5 Economic Calendar / authorized API: CPI, NFP, FOMC, actual/forecast/previous
+- MQL5 Calendar อาจต้องใช้ MQL5 bridge ส่งข้อมูลเข้า Python; ไม่สมมติว่ามี Python API ตรง
+- จัดการ futures contract rollover, market sessions, timestamps และ publication delay
+- เก็บ source, event_time, available_at, ingested_at, delayed flag และ license status
+- ข้อมูล macro ต้องใช้ค่าที่เผยแพร่ ณ เวลานั้น ไม่ใช้ค่าที่แก้ไขภายหลังใน backtest
+- ห้าม scrape/bypass paywall หรือสิทธิ์ข้อมูล และห้ามนำ delayed feed ไปใช้เป็น real-time
+- หาก provider ไม่มี key หรือข้อมูลไม่พร้อม ให้แสดง unavailable / disabled จริง
+  และใช้เฉพาะโมเดลที่ผ่าน validation สำหรับ feature set ที่มี ไม่เติมข้อมูลปลอม
+- Tick volume ของ XAUUSD เป็นข้อมูล Broker ไม่ใช่ volume ของตลาดทองคำทั้งหมด
+
+5.3 Storage / Governance
+- Parquet สำหรับ historical bars, ticks และ feature datasets
+- DuckDB สำหรับ historical analytics / queries; SQLite สำหรับ app config, job state,
+  orders/deals metadata และ audit index; ใช้ single-writer/transaction ตามความเหมาะสม
+- Raw data immutable, clean data versioned, feature schema versioned
+- Dataset manifest: source, schema, date range, rows, quality results, file hashes
+- ตรวจสอบ duplicate, missing sessions, invalid OHLC, invalid spread, NaN, outlier,
+  timestamp order, stale data, inconsistent timeframes และ schema mismatch
+- ไม่ forward-fill gap ของราคาแบบที่ทำให้ backtest เกิดการซื้อขายปลอม
+- Data quality report แยก error / warning / usable records; บล็อกการฝึกเมื่อมี critical error
+- เก็บข้อมูลแยก Paper / Demo / Live และ account identity แบบไม่เปิดเผยข้อมูลลับ
+- รองรับ backup / restore, retention, disk space monitor, atomic writes และ migration
+
+======================================================================
+[06] MARKET ANALYSIS / STRATEGY / FEATURE ENGINEERING
+======================================================================
+
+สร้าง Strategy และ Feature Registry แบบ modular เปิด/ปิดแต่ละกลยุทธ์ได้
+กำหนดนิยามอัลกอริทึมอย่างชัดเจนและมี unit tests; ห้ามใช้คำศัพท์ SMC แบบคลุมเครือ
+จนไม่สามารถทำซ้ำผลลัพธ์ได้
+
+- Market Structure: HH, HL, LH, LL, Swing High/Low, BOS, CHoCH
+- Market Regime: trend, range, high/low volatility; ทดสอบนิยามและ thresholds
+- SMC / ICT: Order Block, FVG, Liquidity Sweep, Buy-side/Sell-side Liquidity
+- Supply & Demand: zone boundaries, creation time, retest, invalidation, freshness
+- Momentum: RSI, MACD, divergence, ROC
+- Trend: EMA, SMA, slope, multi-timeframe bias
+- Volatility: ATR, Bollinger Bands, normalized volatility
+- Volume Profile: POC, VAH, VAL; ระบุว่า tick volume approximation หรือ true futures volume
+- Fibonacci: retracement / extension จาก swing ที่ยืนยันแล้ว
+- Order Flow: delta, aggressor volume, depth เฉพาะแหล่งข้อมูลที่มีข้อมูลเพียงพอจริง
+- Correlation: GC / DXY / yields ด้วย time-aligned, lag-aware features
+- Fundamental: event impact, actual vs forecast, time to/from release
+- Sessions: Asia / London / New York โดยคำนึง DST และเวลา broker
+- Execution: spread, slippage estimates, cost, tradeability
+
+ให้ Strategy Configuration รองรับค่า RSI(7), MACD(7,26,9), SMA10/20,
+RSI reversal zone 10–15 / 85–90, SD/FVG/OB toggles, POC confirmation,
+และ RR 1:0.58 เป็นตัวเลือกการทดลองเท่านั้น ไม่บังคับหรือถือว่าให้กำไร
+ทุก parameter ต้องปรับได้ต่อ Symbol/Timeframe และเก็บ version เพื่อ reproduce
+
+ทุก feature ต้องมี available_at <= decision_time; swing/pivot ที่ต้องรอแท่งอนาคต
+ใช้ได้ตั้งแต่เวลายืนยันเท่านั้น ห้ามวาดย้อนกลับแล้วถือว่ารู้ผลตั้งแต่ตอนเกิด pivot
+Multi-TF ใช้แท่ง HTF ที่ปิดแล้ว หรือใช้ข้อมูล intrabar ที่มีจริง ณ เวลานั้น
+
+Strategy Engine สร้าง candidate BUY / SELL / WAIT พร้อม entry zone, invalidation,
+SL/TP proposal, horizon, setup type, reasons, conflicting evidence และ data quality
+Entry Score (ถ้ามี) เป็นคะแนน heuristic แยกจาก ML probability; ห้ามนำมาปะปน
+
+======================================================================
+[07] DATA LABELING — สร้างคำตอบสำหรับ ML
+======================================================================
+
+- ใช้ supervised labels แบบ event-based / triple-barrier ตาม TP, SL, time horizon
+- ประเมิน BUY และ SELL ที่ candidate time เดียวกันด้วย executable Bid/Ask
+- นิยาม target ให้ชัด เช่น P(TP before SL within N bars | candidate, features)
+- หากหมดเวลา ให้กำหนด timeout exit และผลตอบแทนสุทธิอย่างชัดเจน
+- ถ้าแท่งเดียวแตะ TP/SL ทั้งสองด้าน ใช้ tick replay ตรวจลำดับ ถ้าไม่รู้ให้ flag
+  ambiguous และใช้กฎ conservative หรือ exclude ตาม policy ที่บันทึกไว้
+- คิด spread, commission, swap, fees, slippage และ gap ตามความเหมาะสม
+- Label generator ต้องไม่ส่ง future outcome กลับไปเป็น feature
+- เก็บทั้ง winning, losing, timeout และ rejected/no-trade candidates ตามนโยบายเดียวกัน
+- ผลของออเดอร์ที่ไม่ได้ส่งเป็น counterfactual simulation ไม่ใช่ realized P/L
+- ป้องกัน sample duplication, label overlap, class imbalance และ selection bias
+- เก็บ label_version, entry timestamp, horizon_end, price assumptions และ cost model
+
+======================================================================
+[08] MACHINE LEARNING / DEEP LEARNING / MODEL REGISTRY
+======================================================================
+
+เริ่มต้นจาก baseline ที่ตรวจสอบง่ายก่อนเพิ่มโมเดลซับซ้อน
+- Baseline: no-trade, rule-only strategy, Logistic Regression หรือ baseline ที่เหมาะสม
+- ML: XGBoost, LightGBM, Random Forest
+- Deep Learning (optional): PyTorch MLP, LSTM, Transformer
+- Ensemble (optional): รวมเฉพาะโมเดลที่ผ่าน validation พร้อมวัดผลเทียบ baseline
+- แยก model ต่อ Symbol / feature schema หรือระบุวิธี pooled model และ validation
+- คำนวณ probability calibration เช่น reliability curve, Brier score; calibration ใช้
+  validation set เท่านั้น ไม่ fit บน final test
+- Explainability: tree feature importance / SHAP ตามที่รองรับ; neural activation /
+  weights เฉพาะโมเดล neural จริง; อธิบายว่า attribution ไม่ใช่หลักฐานเชิงเหตุผล
+- คำนวณ Expected Value หลังหักต้นทุน โดยใช้ distribution ของ payoff ที่เหมาะสม
+  รวม timeout outcomes; ไม่พึ่ง confidence threshold เพียงอย่างเดียว
+- Training reproducibility: random seeds, data hash, feature schema, config, dependencies,
+  model artifact hash, training time, metrics, source/version
+- Early stopping, hyperparameter search บน train/validation เท่านั้น; จำกัด compute
+- Checkpoint / cancel / resume ตามที่ library รองรับจริง; ถ้า resume ไม่ได้ให้เริ่ม stage ใหม่
+- Model Registry: candidate/challenger, validated, champion, rejected, retired
+- Champion & Challenger: candidate ต้องผ่านเกณฑ์อิสระก่อน promote
+- รองรับ rollback ไปยัง model/config ที่เคยอนุมัติ
+- ถ้าไม่มีโมเดลที่ผ่าน validation หรือ feature schema ไม่ตรง ให้ WAIT ไม่ใช่ใช้โมเดลสุ่ม
+- ห้าม online update weights จากผลออเดอร์เดียวแล้ว deploy ทันที
+
+======================================================================
+[09] ONE-CLICK LEARNING — เรียนทั้งระบบด้วยปุ่มเดียว
+======================================================================
+
+หน้า One-Click Learning ต้องมีปุ่มหลัก START ALL LEARNING เพียงปุ่มเดียว
+ผู้ใช้ไม่ต้องกดดึงข้อมูล / สร้าง features / train แยกทีละขั้นตอน
+
+Pipeline ที่ต้องดำเนินการตาม dependency จริง:
+01 Preflight: ตรวจ MT5, sources, disk, CPU/GPU/RAM, config และ permissions
+02 Download / incremental update historical data
+03 Data cleaning / validation / dataset manifest
+04 Feature engineering / feature schema verification
+05 Data labeling / cost simulation
+06 Chronological split / purge overlaps / embargo ตาม horizon
+07 Train baseline + enabled ML models
+08 Train enabled Deep Learning models (เฉพาะที่ตั้งค่าและรองรับ)
+09 Validation / calibration / hyperparameter selection
+10 Walk-forward backtest / untouched final out-of-sample test
+11 Stress test / transaction costs / compare with baseline
+12 Supervisor verification / artifact saving / candidate registration
+13 แสดงผลสรุป PASS / FAIL / BLOCKED และเหตุผล
+
+Forward test / demo test ต้องรอข้อมูลจริงตามเวลา ไม่สามารถเสร็จทันทีจากปุ่มฝึก
+ระบบสามารถเริ่มหรือเตรียมการทดสอบดังกล่าวเมื่อฝึกเสร็จ แต่ห้ามอ้างว่าผ่านแล้ว
+หากยังไม่มีหลักฐานจากตลาดจริง และห้ามเปิด Live Trading จากปุ่ม Start Learning
+
+UI แสดง Current Stage, Next Stage, completed stages, progress ที่วัดได้จริง,
+records processed, training round/epoch ตามประเภทโมเดล, CPU/GPU/RAM,
+elapsed time, errors, warnings, skipped stages และ ETA เฉพาะที่ประมาณได้จริง
+รองรับ pause/cancel/resume/retry และป้องกันการเริ่ม training job ซ้ำซ้อน
+ห้ามใช้ timer หรือ animation จำลอง progress ให้ดูเหมือนเรียนรู้จริง
+เมื่อ source optional ใช้ไม่ได้ ให้แสดง degraded mode และข้ามได้เฉพาะที่ไม่ทำให้
+feature schema/validation ผิด; critical errors ต้องหยุด pipeline อย่างปลอดภัย
+
+======================================================================
+[10] 3D NEURAL BRAIN — LIVE LEARNING VISUALIZATION
+======================================================================
+
+พัฒนาหน้า 3D Neural Brain แยกจาก Order Entry Flow โดยใช้ Three.js / WebGL
+แสดง Node, Edge, Group และ Data Flow ที่เชื่อมโยงกับ telemetry จาก backend จริง
+
+Brain groups:
+1 Market Brain     2 Technical Brain     3 Smart Money Brain
+4 Fundamental Brain  5 Correlation Brain  6 Prediction Brain
+7 Risk Brain       8 Learning Brain
+
+ความสามารถ:
+- 3D orbit rotation 360°, zoom, pan, fullscreen, reset camera, search node
+- เลือก Symbol, job, model, pipeline stage; filter node status และ dependency
+- แสดง active edges / data pulses จาก event จริง ไม่สร้างกิจกรรมสมมติใน real mode
+- คลิก Node ดู input, output summary, feature count, records, model version,
+  progress, processing duration, queue time, last heartbeat, errors และ next node
+- สี: ฟ้า data/analysis, ม่วง training/inference, เขียว passed, เหลือง warning/wait,
+  แดง failed/blocked, เทา idle/skipped; มีข้อความและ icon ไม่พึ่งสีอย่างเดียว
+- Supervisor inspector แสดง Node ที่ช้า/ค้าง พร้อมเหตุผลจาก telemetry และหลักฐาน
+- แสดง actual network layers/weights/activations เฉพาะ neural model ที่รองรับ
+- สำหรับ XGBoost/LightGBM ให้แสดง model pipeline, trees, training rounds และ
+  feature contributions ตามจริง ไม่แสดง neuron/weight ปลอม
+- รองรับ 2D fallback / low-performance mode หาก WebGL หรือ GPU ไม่พร้อม
+- จำกัด rendering load, throttle event updates, cleanup GPU resources
+- โหมด Demo อนุญาตข้อมูลจำลองที่มีป้าย SIMULATION ชัดเจนและแยกจากข้อมูลจริง
+
+======================================================================
+[11] 3D NEURAL NETWORK ORDER ENTRY FLOW
+======================================================================
+
+สร้างหน้าเฉพาะเพื่อดูเส้นทางการตัดสินใจ BUY / SELL / WAIT / BLOCKED
+แสดง real-time decision DAG และ Replay ของแต่ละ decision_id
+
+Layer / Node Flow:
+L01 Market Input          — data source, tick, timestamp, freshness
+L02 Data Validation       — quality, completeness, schema, availability
+L03 Market Regime         — trend/range/volatility
+L04 Multi-Timeframe Bias   — H4/H1/M15/M5 เป็นต้น ตาม config
+L05 SMC / Market Structure — OB, FVG, liquidity, BOS, CHoCH, supply/demand
+L06 Technical & Context   — RSI, MACD, POC, correlation, session, news
+L07 ML Prediction         — calibrated probability, model version, uncertainty
+L08 Entry Confirmation    — setup, entry, expected net value, SL/TP proposal
+L09 Risk & Supervisor     — all hard gates, approval and block reasons
+L10 Execution             — mode, request, broker acknowledgment, fill/reject
+
+WAIT เป็นการไม่เข้าเทรดตามผลวิเคราะห์; BLOCKED คือมี candidate แต่ถูก gate ระงับ
+หาก node ต้นทาง fail ให้ node ที่ไม่ได้ประมวลผลแสดง NOT_RUN / SKIPPED ไม่ใช่ FAIL ทั้งหมด
+
+เมื่อคลิก Node แสดง:
+- Actual input/output และ threshold ที่ใช้, model/config version, data timestamp
+- PASS / FAIL / WAIT / SKIPPED, processing latency, evidence, reason code
+- feature attribution หรือ layer values ที่มีจริง พร้อมข้อจำกัดการตีความ
+- proposed entry price, SL, TP, lot, expected cost และ risk exposure ที่เกี่ยวข้อง
+
+แสดง BUY/SELL candidates ที่ประเมิน รวมถึงเหตุผลของฝั่งที่ไม่ถูกเลือก
+แสดง ML confidence แยกจาก entry score และแยกจากสิทธิ์ส่งคำสั่ง
+บันทึก path ของทุก decision (เข้า/ไม่เข้า/ถูกบล็อก) ตาม retention policy
+รองรับการค้นหา decision_id / position_id / date / Symbol / model / strategy
+คลิกออเดอร์จาก P/L Calendar เพื่อ Replay เส้นทางเดิมที่บันทึกไว้ ไม่คำนวณย้อนหลัง
+แล้วอ้างว่าเป็นเหตุผลเดิม; หากเป็น reconstructed trace ให้ระบุแยกอย่างชัดเจน
+
+======================================================================
+[12] AI SUPERVISOR — INDEPENDENT VERIFICATION
+======================================================================
+
+Supervisor เป็นระบบตรวจสอบที่ประกอบด้วย deterministic checks, metrics,
+health monitoring และ optional anomaly detection ไม่ใช่ LLM ที่อนุมัติออเดอร์ตามใจ
+ต้องแยกจาก prediction model และไม่มีสิทธิ์ลดข้อจำกัด risk โดยอัตโนมัติ
+
+ตรวจสอบ 4 กลุ่มหลัก:
+A. Data: stale/missing/duplicate data, bad timestamps, source mismatch, leakage tests
+B. Learning: job heartbeat, stage progress, actual model artifact, loss/round metrics,
+   feature/label schema, reproducibility, validation, overfitting และ model drift
+C. System: process state, queue, latency, CPU/GPU/RAM/disk, worker crash, reconnect
+D. Trading: strategy consistency, expected value, risk, duplicate orders, execution,
+   trade reconciliation และ P/L correctness
+
+- แสดงหลักฐาน เช่น log/event, timestamps, threshold, observed value, severity,
+  affected node, suspected cause และ corrective action
+- ตรวจสอบว่า training เกิดขึ้นจริงจาก library callbacks, metrics, checkpoints และ
+  artifact manifest ไม่อาศัย UI animation เป็นหลักฐาน
+- ตรวจสอบ leakage/overfit ด้วยหลายวิธี; ห้ามอ้างว่าการทดสอบใดพิสูจน์ได้ 100%
+- Watchdog และ heartbeat timeout ต้องทำให้ entry gate fail closed
+- Alert severity INFO/WARN/ERROR/CRITICAL พร้อม acknowledgment
+- รองรับ Export Diagnostic JSON แบบราย node และทั้งระบบ
+
+======================================================================
+[13] TRADING TERMINAL / MT5 EXECUTION / RISK MANAGEMENT
+======================================================================
+
+Trading modes (แยกบัญชีและ execution adapter):
+- Paper: simulation ด้วยราคาจริงหรือ dataset replay; ไม่ส่งคำสั่งถึง Broker
+- Demo: ส่งคำสั่งเฉพาะบัญชี MT5 ที่ยืนยันว่าเป็น demo และได้รับอนุญาต
+- Manual: ผู้ใช้กดยืนยันคำสั่งหลังเห็น Symbol, side, lot, entry, SL/TP, risk, account
+- Semi-Auto: ระบบเสนอ setup ให้ผู้ใช้ตรวจและยืนยันคำสั่งแต่ละครั้ง
+- Auto: ส่งคำสั่งตาม policy ที่ผู้ใช้เปิดใช้งานอย่างชัดเจนและผ่านทุก gate
+
+Live trading เป็น feature gated, default disabled. ก่อนเปิด live ต้องตรวจ account type,
+model validation, forward test, risk config, system health และ user authorization
+ห้ามส่งคำสั่งจริงใน automated tests หรือ Demo/UI Preview; mock broker ใช้ในการทดสอบ
+ห้ามเปิด live จาก training, model promotion, reconnect, app restart หรือการเปลี่ยน mode เอง
+หาก restart ให้ default disarmed และ sync positions ก่อน; ไม่ปิด position เองโดยพลการ
+
+Execution adapter:
+- ใช้ symbol specs จริง, order_calc_profit/order_calc_margin/order_check ตามเหมาะสม
+- validate tick size, lot step, min/max volume, margin, stops, fill mode และ trade session
+- คำนวณ volume จากเงินเสี่ยงและผลขาดทุนประมาณการ ณ SL ในสกุลบัญชี
+- ปัด volume ลงตาม step; ถ้า minimum lot เกิน risk budget ให้ปฏิเสธ ไม่เพิ่ม lot
+- ส่งคำสั่ง order_send เฉพาะใน adapter ที่ได้รับสิทธิ์; validate retcode และ actual fill
+- บันทึก order ticket, deal ticket, position identifier, magic, comment และ decision_id
+- รองรับ partial fills, partial close, multiple deals, rejection, timeout, requote,
+  hedging/netting, recovery และ reconciled state
+- ใช้ idempotency / intent ID และตรวจ broker state ก่อน retry; ห้าม retry แบบสุ่มซ้ำ
+- วาง protective SL/TP ที่ broker เมื่อทำได้; ถ้าไม่มี protection ให้ alert และใช้
+  recovery policy ที่กำหนดไว้ล่วงหน้า ไม่ทิ้งสถานะว่าปลอดภัยโดยไม่มีหลักฐาน
+- หาก connection หาย, stale price หรือ state ไม่ชัด ให้ block entry และ reconcile
+- บันทึก requested price, fill price, slippage, spread, latency, commission และ result
+
+Independent hard risk gates (โมเดล ML ไม่สามารถ override ได้):
+- Risk per trade (ตัวอย่างค่าเริ่มต้นสำหรับ paper 0.5% ของ equity, ปรับได้)
+- Daily loss limit / monthly loss limit / max drawdown (กำหนดโดยผู้ใช้ก่อน live)
+- Max positions, per-symbol exposure, correlated exposure, total open risk
+- Maximum spread, max slippage, minimum margin buffer, stale price threshold
+- News filter, session filter, cooldown, consecutive loss limit, duplicate protection
+- Minimum acceptable expected net value และ approved model / feature schema
+- SL distance / TP distance / RR / broker tradeability และ protective order validity
+- Emergency stop / kill switch, supervisor state, heartbeat และ user authorization
+
+Manual lot / auto lot, fixed/ATR/structure SL, TP by fixed/RR/structure, trailing stop,
+break-even, per-symbol RR (รวม 1:0.58 เป็นค่าทดลอง) และ optional partial exits
+ห้ามใช้ martingale, grid averaging, เพิ่มความเสี่ยงอัตโนมัติเพื่อเอาคืน หรือ SL widening
+โดยไม่มี policy ที่ตรวจสอบได้และการอนุญาตเฉพาะ; ค่าเริ่มต้นไม่ใช้พฤติกรรมเหล่านี้
+
+Emergency Stop ต้องหยุดการเปิดออเดอร์ใหม่ทันที; การยกเลิก pending orders หรือปิด
+positions ต้องเป็น policy/คำสั่งแยกที่ชัดเจนและแสดงผลการดำเนินการจริง
+การปิด Auto Entry ต้องไม่หยุด safety monitor ของ position ที่เปิดอยู่
+ความเสี่ยงจริงอาจเกิน SL เมื่อมี gap/slippage; UI ต้องไม่รับประกัน maximum loss
+
+======================================================================
+[14] LIVE POSITION MONITOR
+======================================================================
+
+แสดง account balance, equity, free margin, margin level, realized/floating P/L,
+open positions, pending orders, Symbol, side, lot, entry, current price, SL, TP,
+position age, spread, unrealized P/L, risk at SL และ model/strategy/decision_id
+
+รองรับ live quote updates, chart overlays, position details, reason for entry,
+position-management events และ alert หาก protective SL/TP หรือ connection มีปัญหา
+แยกออเดอร์ของระบบ, manual และ EA อื่นโดย magic/account/position mapping
+ห้ามแก้ไขออเดอร์ที่ไม่ได้เป็นของระบบโดยไม่กำหนดสิทธิ์อย่างชัดเจน
+
+======================================================================
+[15] BACKTEST / WALK-FORWARD / FORWARD TEST
+======================================================================
+
+- Backtest แบบ event-driven หรือ execution-aware ที่ตรวจสอบได้
+- ใช้ข้อมูล Bid/Ask/tick ถ้ามี; bar-based fallback ต้องระบุ assumptions และ limitations
+- คิด commission, spread, swap, slippage, fill latency, volume rules และ gaps
+- Split ตามเวลา: ตัวอย่าง Train 70%, Validation 15%, Final Test 15% ปรับได้
+- Purge overlapping labels และ embargo ตาม horizon/temporal dependence
+- Fit scaler/imputer/feature selector และ calibrator เฉพาะชุดที่อนุญาต
+- Walk-forward training / validation / evaluation แบบไม่มองอนาคต
+- Final holdout ใช้ประเมินหลังล็อก design/parameters; หากใช้ซ้ำเพื่อปรับโมเดล
+  ต้องสร้าง holdout ใหม่ ไม่ถือว่าเป็น unseen อีกต่อไป
+- เปรียบเทียบ baseline, rule-only และ ML ด้วยช่วงเวลา/cost assumptions เดียวกัน
+- Stress test: spread/slippage สูงขึ้น, liquidity gaps, latency, regime changes,
+  outages, parameter sensitivity; optional block bootstrap/Monte Carlo ที่รักษา dependence
+- รายงาน sample size, uncertainty และผลแยกตาม regime/session/symbol/model
+- Forward test / paper / demo ต้องเก็บข้อมูลจริงตามเวลา ไม่ใช่ backtest เปลี่ยนชื่อ
+- เกณฑ์อนุมัติโมเดลกำหนดล่วงหน้า: min trades, net expectancy, max drawdown,
+  profit factor, calibration, robustness, data quality, forward performance
+- ไม่กำหนดว่าต้องผ่านหรือชนะ baseline หากหลักฐานไม่พอ ให้ REJECT / INCONCLUSIVE
+
+Metrics: net P/L, Win Rate, Profit Factor, Expectancy, Max Drawdown (เงิน/%),
+Sharpe/Sortino ตาม return sampling ที่ระบุ, Recovery Factor, MAE/MFE,
+trade count, consecutive losses, cost sensitivity, probability calibration,
+confusion matrix, precision/recall และ model drift.
+
+======================================================================
+[16] P/L CALENDAR — ปฏิทินกำไรขาดทุน
+======================================================================
+
+สร้างปฏิทินแบบ Interactive เดือน/ปี พร้อมปุ่ม Previous / Next / Today
+ใช้เวลาไทย Asia/Bangkok เป็นค่าเริ่มต้นและปรับ timezone ได้
+
+ในแต่ละวันแสดง:
+- วันที่, Realized Net P/L ในสกุลบัญชี, จำนวน closed trades และ win/loss (ถ้ามี)
+- สีเขียวกำไร, แดงขาดทุน, เทาไม่มีการเทรด, สี neutral สำหรับ P/L = 0
+- แยกวันไม่มีข้อมูล, ไม่มีการเทรด, วันอนาคต และวันปัจจุบันที่ยังไม่จบ
+- Weekly subtotal / monthly total, best/worst day, profitable/loss/breakeven days
+
+คลิกวันที่ -> Daily Summary -> Trade History -> คลิก trade -> Neural Decision Replay
+รองรับ filter account / paper-demo-live / symbol / strategy / model / session
+ทุกตัวเลขบนปฏิทินและรายงานต้องใช้ aggregation service เดียวกันเพื่อให้ตรงกัน
+
+======================================================================
+[17] DAILY / MONTHLY / ANNUAL PERFORMANCE ANALYTICS
+======================================================================
+
+Daily Summary:
+- realized net P/L, gross profit/loss, commission, swap, fee, closed trade count,
+  wins/losses/breakeven, win rate, profit factor, average win/loss, max drawdown
+- best/worst trade, session breakdown, trade table, blocked signals, model used
+- floating P/L และ equity แสดงแยก ไม่รวมเข้า realized daily calendar
+
+Monthly Summary:
+- realized monthly net P/L, cumulative daily P/L chart, daily green/red bar chart,
+  equity/balance curve (เมื่อมี snapshots จริง), max drawdown, profitable/loss days,
+  win rate, profit factor, best/worst day, total cost, strategy/model breakdown
+- เปรียบเทียบเดือนก่อนหน้า, year-to-date P/L และ return % แบบระบุฐานเงินลงทุน
+- แสดงเดือนปัจจุบันแบบ month-to-date; ไม่ตีความเดือนที่ยังไม่จบเป็นทั้งเดือน
+
+Annual Summary:
+- Monthly P/L 12 เดือน, YTD/annual net P/L, profitable/loss months, annual drawdown,
+  annual costs และเปรียบเทียบปี (เมื่อข้อมูลมีจริง)
+
+Analytics filters:
+- P/L by Symbol, Strategy, Model Version, Timeframe, Session, Confidence Bucket,
+  Market Regime, Trade Mode, Account, Entry/Exit Reason
+- confidence bucket ต้องแสดง sample size และ actual outcome rate เพื่อดู calibration
+
+P/L accounting:
+- ใช้ MT5 deals ledger เป็นแหล่งอ้างอิงสำหรับบัญชีจริง
+- Net P/L = profit + commission + swap + fee ตามเครื่องหมายที่ broker ส่งมา
+- เก็บ deal ticket เป็น unique key ป้องกัน double count; แยก balance operations,
+  deposit, withdrawal, credit, corrections และ non-trading adjustments
+- รวมค่าธรรมเนียมที่เกิดตอน entry/exit ตามเวลา booking ใน cash-based calendar
+- แยก trade-level net P/L ของ position lifecycle สำหรับสถิติ closed trades โดย
+  รองรับ partial close, entry commission, multiple fills, hedging/netting/reversal
+- สร้าง reconciliation bridge อธิบายความต่างระหว่าง cash-day P/L กับ closed-trade P/L
+- ตรวจ account history กับ realized P/L, แยก floating และ cash flows;
+  ไม่คำนวณ return % จากยอดฝากถอนเหมือนเป็นกำไร
+- ถ้าข้อมูลย้อนหลัง equity ไม่ครบ ให้แสดง N/A ไม่สร้าง equity curve ย้อนหลังปลอม
+- ระบุสูตร Win Rate, Profit Factor, drawdown และ denominator; หากไม่มี loss
+  หรือไม่มี trades ให้แสดง N/A / infinity ตามนิยามที่กำหนด ไม่ divide by zero
+- เก็บ Decimal หรือ integer minor currency units สำหรับ monetary aggregation
+- Export Daily/Monthly/Annual CSV/JSON; รองรับ reconciliation report
+
+======================================================================
+[18] TRADE REPLAY / LOSS ANALYSIS / CONTINUOUS LEARNING
+======================================================================
+
+บันทึก decision trace ณ เวลาจริง พร้อม immutable snapshots ที่จำเป็นสำหรับ audit
+Entry reason, rejected reason, data timestamps, features, market regime,
+ML probability, model/config IDs, risk checks, orders/deals, actual execution costs,
+MAE/MFE (เมื่อมี price path), TP/SL/timeout/exit reason และ net realized outcome
+
+วิเคราะห์ความผิดพลาดเป็นประเภท: Data, Strategy, Model, Execution, Risk,
+Operational และ Normal Market Uncertainty. ออเดอร์ขาดทุนไม่ใช่หลักฐานว่า AI ผิดเสมอ
+
+- เปรียบเทียบ winning/losing trades และ blocked candidates โดยใช้ sample ที่เหมาะสม
+- Counterfactual P/L สำหรับ rejected signals ต้องติดป้าย simulated แยกจาก actual P/L
+- ตรวจ model drift จาก feature distribution, calibration, realized outcomes,
+  sample size และ regime; ไม่ retrain เพราะขาดทุนออเดอร์เดียว
+- รองรับ retraining แบบ manual one-click หรือ policy schedule ที่ผู้ใช้ตั้งไว้
+- โมเดลใหม่เข้า candidate registry; ผ่าน validation/forward test ก่อน promote
+- ห้ามเปลี่ยน live champion, risk parameters หรือ trading authorization เอง
+- รองรับ rollback, model comparison และ export ผลการเปลี่ยนแปลง
+
+======================================================================
+[19] UI / UX — เมนูและการควบคุม
+======================================================================
+
+TRADING
+  Overview Dashboard | Market Analysis | Trading Terminal | Live Position Monitor
+  Strategy Settings | Risk Management
+ARTIFICIAL INTELLIGENCE
+  ML Data Center | One-Click Learning | 3D Neural Brain
+  3D Neural Order Entry Flow | AI Supervisor | Model Management
+  Backtest & Forward Test
+PERFORMANCE
+  P/L Calendar | Daily P/L Summary | Monthly P/L Summary | Annual Summary
+  Performance Analytics | Trade History & Neural Replay | Continuous Learning
+SYSTEM
+  System Resource Monitor | Diagnostic & Export | System Settings
+
+Dashboard หน้าแรก: Account balance/equity, Today P/L, Monthly P/L, Floating P/L,
+win rate, drawdown, open positions, equity chart, MT5 connection, data freshness,
+model status, current learning stage, supervisor status, trading mode, auto state
+
+Trading chart: candlestick, multi-TF selector, entry/SL/TP, OB/FVG/SD zones,
+BOS/CHoCH, POC, liquidity, trade markers ตามข้อมูลจริง; เปิด/ปิด overlays ได้
+
+Control buttons: START ALL LEARNING, Cancel/Resume Learning, Connect/Disconnect MT5,
+Auto Entry ON/OFF, Paper/Demo/Manual/Semi-Auto/Auto mode, Emergency Stop,
+Export Diagnostic, Replay Decision. Live activation ต้องมี confirmation แยก
+ปุ่มทุกปุ่มต้องทำงานจริงหรือ disabled พร้อมเหตุผล ไม่สร้างปุ่ม dummy ที่หลอกว่าทำงานแล้ว
+
+Real-time UI ใช้ WebSocket/SSE หรือ polling ที่เหมาะสม พร้อม reconnect และ snapshot
+แสดง last updated, latency, stale/disconnected badges, error messages, empty states
+Demo data ต้องมี label SIMULATION ทุกหน้าที่แสดงตัวเลข; เมื่อใช้ actual data ให้แสดง source
+
+======================================================================
+[20] EVENT TELEMETRY / DIAGNOSTIC EXPORT
+======================================================================
+
+กำหนด event schema กลางที่ใช้ทั้ง 3D UI, Supervisor, replay และ logs:
+{
+  "schema_version": "1.0",
+  "event_id": "unique-id",
+  "event_time_utc": "ISO-8601 UTC",
+  "event_type": "node.started|node.progress|node.completed|node.failed|decision.created|risk.blocked|order.result",
+  "run_id": "training-or-inference-run-id",
+  "decision_id": null,
+  "node_id": "feature_engineering",
+  "symbol": "XAUUSD",
+  "model_id": null,
+  "status": "RUNNING",
+  "progress": {"completed": 0, "total": null, "unit": "records"},
+  "duration_ms": null,
+  "input_refs": [],
+  "output_refs": [],
+  "metrics": {},
+  "reason_codes": [],
+  "error": null,
+  "source_mode": "PAPER|DEMO|LIVE|SIMULATION"
+}
+ตัวอย่าง schema เท่านั้น; ใช้ค่าจริงจาก backend และ validate schema
+
+Export files (ปุ่ม Export All + รายงานแยก):
+- System_Diagnostic.json
+- Data_Quality_Report.json
+- ML_Training_Report.json
+- Neural_Brain_Status.json
+- Neural_Entry_Trace.json
+- Supervisor_Report.json
+- Backtest_Report.json
+- Loss_Analysis.json
+- Daily_PL_Report.json
+- Monthly_PL_Report.json
+- Annual_PL_Report.json
+- Full_System_Report.json
+
+Full report ต้องมี generated_at, application version, active mode, dataset/model/config IDs,
+source status, health checks, job state, recent errors, validation evidence, risk gates,
+reconciliation status และ limitations. ใช้ JSON schema versioning และ structured errors
+ห้าม Export account password, API tokens, secret keys หรือ credentials;
+mask account identifiers และให้ผู้ใช้เลือกช่วงเวลา/ความละเอียดก่อน export
+
+======================================================================
+[21] TECHNOLOGY STACK — ข้อเสนอที่ปรับได้
+======================================================================
+
+- Windows / Python เวอร์ชันที่ dependencies รองรับและทดสอบจริง
+- FastAPI + Uvicorn (local backend / REST APIs)
+- HTML / CSS / JavaScript หรือ TypeScript frontend
+- WebSocket / SSE สำหรับ real-time telemetry
+- Three.js / WebGL สำหรับ interactive 3D graph
+- Lightweight Charts หรือ chart library ที่เหมาะสมและปฏิบัติตาม license
+- pandas / Polars, NumPy สำหรับ data processing
+- scikit-learn, XGBoost, LightGBM; PyTorch optional deep learning
+- SHAP optional สำหรับ explainability ของโมเดลที่รองรับ
+- Parquet / DuckDB / SQLite
+- MLflow optional หรือ local model registry ที่มี artifact/version/metrics tracking
+- MetaTrader5 Python API; optional MQL5 bridge สำหรับ calendar หรือ feed ที่จำเป็น
+- pytest สำหรับ unit/integration tests; frontend tests สำหรับ interaction สำคัญ
+- psutil / optional GPU telemetry ที่ตรวจ capability ก่อนใช้
+- Pin dependency versions หลังตรวจ compatibility; แยก CPU/GPU requirements
+- Local assets ให้มากที่สุด; ไม่พึ่ง CDN ถ้าต้องการเปิด UI offline
+- API credentials ผ่าน environment / local secret store, ไม่ hard-code หรือ commit
+- Backend bind localhost โดย default; หากเปิด remote monitor ต้องมี authentication,
+  authorization, TLS หรือ secure access และไม่เปิด order endpoint สู่ public internet
+- ใช้ queue/backpressure, bounded logs, worker isolation และ thread/process safety
+
+======================================================================
+[22] SUGGESTED PROJECT STRUCTURE
+======================================================================
+
+Forex_AI_Neural_Intelligence_System/
+  README.md
+  CHANGELOG.md
+  LICENSES.md
+  requirements.txt
+  requirements-optional.txt
+  .env.example
+  .gitignore
+  setup.bat / setup.ps1
+  start.bat / start.ps1
+  config/
+    defaults.yaml
+    symbols.yaml
+    strategies.yaml
+    risk.yaml
+  backend/
+    main.py
+    api/
+    core/
+    data/
+    features/
+    strategies/
+    labeling/
+    ml/
+    backtest/
+    supervisor/
+    risk/
+    execution/
+    portfolio/
+    analytics/
+    telemetry/
+    diagnostics/
+  frontend/
+    src/
+    assets/
+    tests/
+  storage/
+    raw/
+    processed/
+    features/
+    models/
+    reports/
+    logs/
+  tests/
+    fixtures/
+    unit/
+    integration/
+    acceptance/
+  docs/
+    architecture.md
+    installation.md
+    user_manual.md
+    data_dictionary.md
+    model_validation.md
+    risk_and_safety.md
+    test_report.md
+    troubleshooting.md
+
+ปรับโครงสร้างได้ถ้ามีเหตุผลเชิงวิศวกรรม โดยรักษาการแยก module และ document การเปลี่ยนแปลง
+อย่าบรรจุข้อมูลตลาดขนาดใหญ่, .venv, secrets หรือ account history จริงใน ZIP distribution
+
+======================================================================
+[23] DEVELOPMENT ROADMAP — ลำดับพัฒนาและส่งมอบ
+======================================================================
+
+Phase 1: Foundation / MT5 Data Center / database / offline demo / dashboard
+Phase 2: Market Analysis / Strategy Registry / Features / deterministic tests
+Phase 3: Labeling / ML baseline / One-Click Learning / validation / model registry
+Phase 4: Telemetry / 3D Neural Brain / Neural Order Flow / AI Supervisor
+Phase 5: Paper Execution / Risk Gate / Position Monitor / MT5 demo adapter
+Phase 6: Deal Reconciliation / P/L Calendar / Daily-Monthly-Annual / Replay
+Phase 7: External GC/DXY/news / advanced models / continuous learning (ตามข้อมูลจริง)
+Phase 8: Integration / fault injection / performance / security / packaging / user acceptance
+
+ให้ส่งมอบเป็น working increments ที่รันได้ ไม่จำเป็นต้องสร้างทุกอย่างเป็น production
+ในครั้งเดียว แต่ต้องรักษา master scope และทำ traceability ว่า feature ใดอยู่ phase ไหน
+ให้เริ่มจาก runnable MVP ที่มี end-to-end Paper flow, tests และ diagnostics ก่อนเพิ่ม live
+ห้ามลดข้อกำหนดสำคัญโดยไม่แจ้งหรือเปลี่ยน UI mock ให้เป็น claimed production feature
+
+======================================================================
+[24] ACCEPTANCE TESTS — เกณฑ์ตรวจรับที่ต้องทำจริง
+======================================================================
+
+T01 Install / Start: ติดตั้งใน Windows environment ที่รองรับ; demo เปิดได้โดยไม่มี MT5
+T02 Data: import fixtures, duplicate/gap/stale detection, timezone, incremental update
+T03 MT5: connect/read-only/sync/reconnect; หากไม่มี Terminal ให้ mock และ mark NOT_TESTED
+T04 Feature: deterministic known examples, closed-bar, pivot confirmation, MTF as-of join
+T05 Leakage: future-feature mutation test, label overlap purge, train-only preprocessing
+T06 Label: BUY/SELL TP-first, SL-first, timeout, both-hit ambiguity, costs and gaps
+T07 ML: train reproducibly, save/load, inference, calibration, compare baseline, reject fail
+T08 Learning: one button orchestration, progress telemetry, cancel/resume, failure recovery
+T09 3D Brain: actual node events, click inspection, orbit/zoom, errors, no fake live progress
+T10 Order Flow: BUY/SELL/WAIT/BLOCKED, NOT_RUN nodes, trace/replay, model/config link
+T11 Risk: high spread, stale data, missing model, invalid SL, min lot risk, loss limit, exposure
+T12 Execution: no real order in tests; paper fills, rejection, partial fill, duplicate protection,
+    ambiguous timeout recovery, disconnect, restart disarmed and reconciliation
+T13 P/L: known ledger sums, commission at entry/exit, partial close, swap/fee, deposit/withdraw,
+    zero/missing trades, timezone day/month boundary, netting/reversal and duplicate deals
+T14 Calendar: month navigation, day detail, filters, all totals match underlying ledger
+T15 Replay: trade->decision link, immutable historical trace, explicit reconstructed trace
+T16 Supervisor: stuck job/worker, missing telemetry, drift warning, critical fail-closed gate
+T17 Security: no secrets in source/log/export, local binding, live permissions, safe defaults
+T18 Performance: bounded memory/queues, large datasets, responsive UI, 2D fallback
+T19 Packaging: clean install instructions, versioned ZIP, requirements, reproducible fixtures
+T20 End-to-end: data -> features -> training -> validation -> candidate -> paper decision ->
+    paper trade -> daily/monthly P/L -> replay -> diagnostic export
+
+รายงานผลทุก test: PASS / FAIL / NOT_RUN / BLOCKED พร้อม command, output หรือหลักฐาน
+อย่าอ้างว่าผ่าน Windows/MT5/live test หากทดสอบเพียง Linux หรือ mocked environment
+สำหรับ integration ที่ต้องใช้บัญชีหรือข้อมูลจริง ให้จัดทำคู่มือให้ผู้ใช้ทดสอบเองอย่างปลอดภัย
+
+======================================================================
+[25] DELIVERABLES — สิ่งที่ต้องส่งมอบ
+======================================================================
+
+1. Source code ที่มีโครงสร้างชัดเจน พร้อม runnable application
+2. Versioned ZIP สำหรับติดตั้งบน Windows (ไม่รวมข้อมูลลับและ virtual environment)
+3. setup/start scripts และคู่มือการติดตั้ง / เชื่อมต่อ MT5 / troubleshooting
+4. UI Dashboard, One-Click Learning, 3D Neural Brain และ 3D Order Entry Flow
+5. Data Center, Training/Validation Pipeline, Model Registry, Risk/Supervisor
+6. Paper Trading, Position Monitor, P/L Calendar, Daily/Monthly/Annual summaries
+7. Diagnostic JSON, data dictionary, event schema, model/data manifests
+8. Test fixtures, automated tests และ test report จากการรันจริง
+9. Architecture/sequence documentation, release notes, known limitations
+10. Requirement traceability matrix: requirement -> implementation -> test -> status
+
+ในทุก release ให้แจ้ง:
+- สิ่งที่สร้างและทดสอบสำเร็จจริง
+- สิ่งที่ใช้ข้อมูลจำลอง
+- สิ่งที่ยังขาด/ไม่ได้ทดสอบและสาเหตุ
+- dependencies, assumptions, configuration decisions และวิธีตรวจสอบ
+- วิธี upgrade/rollback โดยไม่ทำให้ data, model หรือ config เดิมสูญหาย
+
+======================================================================
+[26] FINAL IMPLEMENTATION INSTRUCTION — คำสั่งเริ่มพัฒนา
+======================================================================
+
+จงใช้ข้อกำหนดทั้งหมดด้านบนเป็น Master System Specification ของโปรเจกต์นี้
+เริ่มจากตรวจ environment และ source files ที่มีอยู่ หากมีโปรเจกต์เดิมให้ตรวจ version,
+structure และ tests ก่อนแก้ไข ห้าม overwrite ข้อมูลเดิมโดยไม่ทำ backup/migration plan
+หากไม่มีโปรเจกต์เดิมให้สร้างใหม่แบบ modular ตามแนวทางข้างต้น
+
+ให้ตัดสินใจรายละเอียดทางเทคนิคที่ไม่จำเป็นต้องถามผู้ใช้โดยใช้ safe defaults ที่ระบุไว้
+และบันทึกเหตุผล ส่วน Broker/account credentials, paid market data, live authorization
+และ risk limits สำหรับเงินจริง เป็นสิ่งที่ห้ามสมมติหรือเปิดใช้งานโดยพลการ
+
+สร้าง working MVP และส่งมอบไฟล์จริงที่ตรวจสอบได้ก่อน แล้วต่อยอดตาม roadmap
+ให้ run tests, ตรวจสอบผล, แก้ bug ที่พบ และจัดทำ release report ตามหลักฐานที่มี
+ห้ามส่งเพียงคำอธิบายหรือสัญญาว่าจะทำในภายหลัง
+
+เกณฑ์ความสำเร็จสูงสุดไม่ใช่จำนวนโมดูลหรือความสวยงามของ Animation แต่คือระบบที่
+ตอบได้อย่างตรวจสอบย้อนกลับว่า:
+- ข้อมูลมาจากไหนและถูกต้องเพียงใด?
+- ML เรียนรู้อะไรและมีผลทดสอบอะไรยืนยัน?
+- ทำไมระบบเลือก BUY, SELL, WAIT หรือ BLOCKED?
+- ความเสี่ยงได้รับการควบคุมก่อนส่งคำสั่งจริงหรือไม่?
+- P/L รายวัน/เดือน/ปีตรงกับแหล่งข้อมูลบัญชีหรือไม่?
+- โมเดลรุ่นใหม่ดีกว่า baseline และรุ่นเดิมจริงหรือไม่หลังหักต้นทุน?
+
+ระบบต้องไม่รับประกันผลกำไร และต้องไม่เปิดเทรดเงินจริงจนกว่าผู้ใช้อนุญาตอย่างชัดเจน
+และระบบผ่านข้อกำหนดการทดสอบและการควบคุมความเสี่ยงที่กำหนด
+
+END OF MASTER DEVELOPMENT PROMPT | V1.0
+======================================================================
+
+## FINAL DELIVERABLE REQUIREMENTS — ZIP PACKAGE
+
+จงพัฒนา FOREX AI NEURAL INTELLIGENCE SYSTEM ให้ครบถ้วนตาม Master System Specification และส่งมอบเป็นไฟล์ ZIP เพียงไฟล์เดียว
+
+**ชื่อไฟล์:** Forex_AI_Neural_Intelligence_System_V1.0.zip
+
+### 1. Development Requirements
+
+- สร้าง Source Code ที่สามารถทำงานได้จริง
+- พัฒนาทุก Module ให้สามารถเชื่อมโยงและทำงานร่วมกันได้
+- ห้ามส่งมอบเฉพาะตัวอย่าง Code หรือ UI Prototype
+- ห้ามใช้ข้อมูลจำลองแล้วแสดงว่าเป็นข้อมูลจริง
+- ห้ามละเว้นฟังก์ชันที่ระบุไว้ใน Master Prompt
+- รองรับการติดตั้งและใช้งานบน Windows 10/11
+- รองรับการเชื่อมต่อ MetaTrader 5
+- รองรับ CPU และ GPU ตามความสามารถของ Hardware
+
+### 2. Installation & Operation
+
+- มีไฟล์ INSTALL.bat สำหรับติดตั้ง Dependencies โดยอัตโนมัติ
+- มีไฟล์ START.bat สำหรับเปิดโปรแกรม
+- มีไฟล์ STOP.bat สำหรับหยุดโปรแกรมอย่างปลอดภัย
+- มีไฟล์ CHECK_SYSTEM.bat สำหรับตรวจสอบความพร้อมของระบบ
+- สร้าง Python Virtual Environment โดยอัตโนมัติ
+- ตรวจสอบ Dependencies และ Compatibility ก่อนเริ่มโปรแกรม
+- ไม่ฝัง Password, API Key หรือข้อมูลลับไว้ใน Source Code
+- กำหนด Paper Trading เป็นค่าเริ่มต้น และ Auto Trading เป็น OFF
+
+### 3. Verification & Testing
+
+ก่อนส่งมอบไฟล์ ZIP ต้องตรวจสอบระบบดังต่อไปนี้
+
+- Source Code และ Syntax
+- Backend และ Frontend Integration
+- MT5 Connection
+- Historical Data Collection
+- Machine Learning Training
+- One-Click Learning
+- 3D Neural Brain
+- 3D Neural Network Order Entry Flow
+- AI Supervisor
+- Risk Management
+- Backtest & Forward Testing
+- P/L Calendar
+- Daily & Monthly P/L Summary
+- Diagnostic JSON Export
+
+แก้ไขข้อผิดพลาดที่ตรวจพบก่อนส่งมอบ พร้อมจัดทำรายงาน PASS / FAIL / NOT TESTED ของแต่ละ Module โดยห้ามอ้างว่าผ่านการทดสอบหากยังไม่ได้ทดสอบจริง
+
+### 4. Final Delivery
+
+บรรจุ Source Code, Configuration, Installation Scripts, Documentation และ Test Reports ทั้งหมดไว้ในไฟล์ ZIP
+
+ตรวจสอบว่าไฟล์ ZIP สามารถแตกไฟล์ได้สมบูรณ์ ไม่มีไฟล์สำคัญสูญหาย และมีโครงสร้าง Directory ที่ถูกต้อง
+
+ห้ามตอบกลับเพียงแผนการพัฒนา ตัวอย่าง Code หรือคำอธิบาย แต่ต้องสร้างไฟล์ ZIP จริง พร้อมลิงก์ดาวน์โหลด
+
+หากมีข้อจำกัดที่ทำให้บาง Module ไม่สามารถพัฒนาหรือทดสอบได้ ให้ระบุอย่างชัดเจนใน README และ Test Report โดยไม่สร้างผลการทดสอบปลอม
+
+
+*******
+จงอ่านไฟล์ Master Development Prompt ที่แนบมาทั้งหมด และใช้เป็น Master System Specification สำหรับพัฒนา FOREX AI NEURAL INTELLIGENCE SYSTEM V1.0
+
+ดำเนินการสร้างโปรแกรมจริงตามข้อกำหนด โดยไม่ลดทอนความสามารถของระบบ เริ่มจากระบบพื้นฐานที่สามารถรันและทดสอบได้ แล้วพัฒนาต่อจนครบทุก Module
+
+ต้องตรวจสอบการทำงานจริงของ Source Code, UI, Machine Learning, 3D Neural Brain, Neural Network Order Entry Flow, AI Supervisor และ P/L Calendar
+
+ส่งมอบเป็นไฟล์ ZIP พร้อมคู่มือติดตั้ง ผลการทดสอบ และรายงานข้อจำกัดของระบบอย่างชัดเจน ห้ามใช้ข้อมูลจำลองแล้วอ้างว่าเป็นผลการทำงานจริง
