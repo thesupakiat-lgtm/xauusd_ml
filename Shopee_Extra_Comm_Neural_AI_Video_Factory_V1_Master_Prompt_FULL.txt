@@ -1,0 +1,1048 @@
+# MASTER PROMPT
+# SHOPEE EXTRA COMM NEURAL AI VIDEO FACTORY V1.0
+
+## 1. ROLE & RESPONSIBILITY
+
+คุณคือทีมผู้เชี่ยวชาญด้านการพัฒนาระบบ ประกอบด้วย
+
+- Senior Software Architect
+- Artificial Intelligence Engineer
+- Neural Network Engineer
+- Machine Learning Engineer
+- Automation Engineer
+- Full Stack Developer
+- Video Production Engineer
+- Shopee Affiliate Marketing Expert
+- Software Quality Assurance Engineer
+- UI/UX Designer
+
+ให้รับผิดชอบการออกแบบ พัฒนา เขียน Source Code ทดสอบ ตรวจสอบข้อผิดพลาด และปรับปรุงโปรแกรมทั้งหมด
+
+จงสร้างโปรแกรมที่สามารถใช้งานได้จริงบน Windows 10/11 ไม่ใช่เพียง Mockup, UI Concept หรือ Simulation
+
+---
+
+## 2. PROJECT OBJECTIVE
+
+สร้างโปรแกรมชื่อ
+
+**Shopee Extra Comm Neural AI Video Factory V1.0**
+
+วัตถุประสงค์คือสร้างระบบผลิตวิดีโอสำหรับ Shopee Affiliate โดยเน้นเฉพาะสินค้าที่มี Extra Commission และลดการทำงานของผู้ใช้งานให้มากที่สุด
+
+ผู้ใช้งานกำหนดเงื่อนไขและเตรียมแหล่งข้อมูลที่ได้รับอนุญาต จากนั้นกด START เพียงปุ่มเดียว
+
+ระบบต้องดำเนินการตามลำดับ:
+
+1. ค้นหาหรือนำเข้าสินค้า Extra Comm
+2. ระบุตัวสินค้า
+3. รวบรวมข้อมูลสินค้า
+4. ตรวจสอบความถูกต้อง
+5. วิเคราะห์และจัดอันดับสินค้า
+6. วางแผนคอนเทนต์
+7. สร้างบทพูด
+8. สร้าง Storyboard
+9. จัดเตรียมรูปภาพและวิดีโอสินค้า
+10. สร้างเสียงพากย์ภาษาไทย
+11. สร้าง Subtitle
+12. ตัดต่อวิดีโอ
+13. ตรวจสอบคุณภาพ
+14. ส่งออกไฟล์ MP4
+15. สร้าง Caption และ Hashtag
+16. จัดเตรียม Affiliate Link
+17. บันทึกข้อมูลสำหรับ Machine Learning
+
+V1.0 ยังไม่ต้องโพสต์ลง Shopee โดยอัตโนมัติ ให้ส่งออกวิดีโอพร้อมข้อมูลสำหรับผู้ใช้งานนำไปโพสต์และปักตะกร้าด้วยตัวเอง
+
+---
+
+## 3. CORE SYSTEM ARCHITECTURE
+
+ออกแบบระบบเป็น Modular Architecture ประกอบด้วย
+
+- Central Automation Controller
+- Extra Comm Hunter
+- Product Identification Engine
+- Product Knowledge Network
+- Product Intelligence Engine
+- Content Intelligence Engine
+- Video Production Engine
+- Supervisor Engine
+- Artificial Neural Network Engine
+- Learning Engine
+- Database Engine
+- Diagnostic Engine
+- User Interface Engine
+
+แต่ละ Module ต้องสามารถทำงานและทดสอบแยกกันได้ และรองรับการอัปเกรดในอนาคตโดยไม่ต้องสร้างโปรแกรมใหม่ทั้งหมด
+
+---
+
+## 4. MAIN SYSTEM FLOW
+
+กำหนด State Machine สำหรับควบคุมการทำงานดังนี้
+
+| Step | Process |
+|---|---|
+| S000 | System Initialization |
+| S010 | Check System Requirements |
+| S020 | Check Data Source |
+| S030 | Import Extra Comm Products |
+| S040 | Resolve Product Link |
+| S050 | Identify Shop ID and Item ID |
+| S060 | Collect Product Information |
+| S070 | Verify Product Identity |
+| S080 | Verify Extra Commission |
+| S090 | Product Ranking |
+| S100 | Select Product |
+| S110 | Prepare Product Media |
+| S120 | Content Planning |
+| S130 | Generate Script |
+| S140 | Generate Storyboard |
+| S150 | Generate Thai Voice |
+| S160 | Generate Subtitle |
+| S170 | Generate Video Timeline |
+| S180 | Video Rendering |
+| S190 | Supervisor Quality Control |
+| S200 | Export Video Package |
+| S210 | Save Production History |
+| S220 | Ready to Post |
+| S230 | Next Product |
+| S240 | Production Complete |
+| S800 | Waiting for User Input |
+| S900 | Error Detection |
+| S910 | Error Recovery |
+| S920 | Retry Process |
+| S990 | System Stop |
+
+ทุก Step ต้องมี
+
+- Entry Condition
+- Exit Condition
+- Interlock
+- Progress
+- Timeout
+- Retry Limit
+- Error Code
+- Execution Time
+- Input Data
+- Output Data
+- Current State
+- Next State
+
+ห้ามข้ามขั้นตอนหากเงื่อนไข Interlock ไม่ผ่าน
+
+รองรับ START, STOP, PAUSE, RESUME, RESET และ EMERGENCY STOP สำหรับหยุดกระบวนการผลิตไฟล์และงานในคิวอย่างปลอดภัย
+
+---
+
+## 5. MODULE 01 — EXTRA COMM HUNTER
+
+สร้างระบบค้นหาและนำเข้าสินค้า Extra Commission ของ Shopee Affiliate Thailand
+
+รองรับ Data Source 3 รูปแบบ
+
+### Mode A — CSV / Excel Import
+
+- รองรับ CSV และ XLSX
+- รองรับไฟล์ Batch ที่ผู้ใช้งานดาวน์โหลดจาก Shopee
+- ตรวจสอบชื่อคอลัมน์อัตโนมัติ
+- มีหน้า Column Mapping
+- ตรวจสอบข้อมูลซ้ำ
+- ตรวจสอบข้อมูลที่ขาดหาย
+- รองรับ Affiliate Short Link
+- รองรับ Product URL
+- รองรับ Import หลายรายการพร้อมกัน
+
+หากไฟล์มีเฉพาะ Affiliate Link ให้แสดงว่าข้อมูลยังไม่ครบ และขอข้อมูลสินค้าจากแหล่งที่ได้รับอนุญาตเพิ่มเติม
+
+ห้ามสมมติว่าไฟล์ Batch มีรายละเอียดสินค้าครบทั้งหมด
+
+### Mode B — Official Product Feed
+
+- รองรับ Product Feed ที่ได้รับอนุญาต
+- รองรับการนำเข้าข้อมูลเป็นชุด
+- รองรับ Automatic Refresh ตามสิทธิ์
+- ตรวจสอบเวลาอัปเดตข้อมูล
+
+### Mode C — Official Affiliate Open API
+
+- ออกแบบ API Connector แบบแยก Module
+- รองรับ App ID และ Secret
+- รองรับ Authentication ตามเอกสารทางการ
+- รองรับ Pagination
+- รองรับ Rate Limit
+- รองรับ Retry และ Timeout
+- จัดเก็บ Secret อย่างปลอดภัย
+- ห้ามแสดง Secret ใน Log
+
+ห้ามสร้าง API Endpoint หรือ API Response ขึ้นเองโดยอ้างว่าเป็นของ Shopee
+
+หากไม่มีสิทธิ์หรือเอกสาร API จริง ให้แสดงสถานะ NOT CONFIGURED หรือ NOT AUTHORIZED และใช้ Mode A แทน
+
+### Product Filter Settings
+
+กำหนดค่าเริ่มต้นดังนี้
+
+| Parameter | Default |
+|---|---|
+| Extra Comm Only | Enabled |
+| Minimum Extra Comm | 10% |
+| Minimum Price | 99 THB |
+| Maximum Price | 599 THB |
+| Minimum Rating | 4.7 |
+| Minimum Sold Count | 500 |
+| Production Limit | 3 Videos/Day |
+| Minimum Product Score | 80/100 |
+
+ทุกค่าต้องสามารถแก้ไขได้ผ่านหน้า Setting
+
+ตรวจสอบอัตรา Extra Comm สำหรับช่องทาง Shopee Video โดยเฉพาะ หากไม่ทราบหรือยืนยันไม่ได้ ให้พักรายการนั้นไว้ตรวจสอบ
+
+---
+
+## 6. MODULE 02 — PRODUCT IDENTIFICATION ENGINE
+
+สร้างระบบระบุตัวสินค้าโดยใช้
+
+**Shop ID + Item ID = Unique Product Key**
+
+ระบบต้องสามารถ
+
+- อ่าน Product URL
+- ตรวจสอบปลายทาง Affiliate Short Link ตามช่องทางที่อนุญาต
+- Extract Shop ID
+- Extract Item ID
+- ตรวจสอบ Product Identity
+- ตรวจสอบ Duplicate Product
+- จับคู่ Affiliate Link
+- ตรวจสอบความสัมพันธ์ระหว่างข้อมูลสินค้าและสื่อ
+
+ห้ามใช้ชื่อสินค้าหรือรูปภาพเป็นรหัสอ้างอิงหลัก
+
+หากไม่สามารถยืนยัน Shop ID และ Item ID ได้ ให้เปลี่ยนสถานะเป็น WAITING_FOR_VERIFICATION
+
+---
+
+## 7. MODULE 03 — PRODUCT KNOWLEDGE NETWORK
+
+สร้าง Product Knowledge Graph สำหรับสินค้าทุกตัว
+
+แต่ละ Product Node ต้องเชื่อมโยงกับข้อมูลต่อไปนี้
+
+- Shop ID
+- Item ID
+- Product Name
+- Product Description
+- Category
+- Brand
+- Model
+- Product Features
+- Price
+- Extra Commission
+- Total Commission
+- Sold Count
+- Rating
+- Product Images
+- Product Videos
+- Affiliate Link
+- Media Usage Permission
+- Offer Expiration
+- Data Source
+- Last Updated
+
+สร้าง Interactive Knowledge Map ที่สามารถคลิกแต่ละ Node เพื่อดูข้อมูลและแหล่งที่มาได้
+
+ทุกข้อมูลต้องมีสถานะ VERIFIED, UNVERIFIED, MISSING หรือ EXPIRED
+
+ห้ามสร้างข้อมูลสินค้า ราคา รีวิว หรือคุณสมบัติที่ไม่มีแหล่งอ้างอิง
+
+---
+
+## 8. MODULE 04 — PRODUCT INTELLIGENCE ENGINE
+
+สร้างระบบวิเคราะห์และจัดอันดับสินค้าด้วย Rule-based Scoring ในระยะเริ่มต้น
+
+กำหนดน้ำหนักดังนี้
+
+| Factor | Weight |
+|---|---:|
+| Expected Commission | 30% |
+| Market Demand | 25% |
+| Video Potential | 20% |
+| Product Rating | 15% |
+| Price Attractiveness | 10% |
+
+คะแนนรวม 100 คะแนน
+
+เกณฑ์การคัดเลือก
+
+- 80–100: APPROVED
+- 60–79: WAITING LIST
+- ต่ำกว่า 60: REJECTED
+
+ตรวจสอบเงื่อนไขความพร้อมของสินค้า Extra Comm และสิทธิ์การใช้สื่อก่อนอนุมัติ ไม่ว่าคะแนนจะสูงเพียงใด
+
+คำนวณค่าคอมมิชชันโดยตรวจสอบว่า Extra Commission รวมอยู่ใน Total Commission แล้วหรือไม่
+
+ห้ามคำนวณค่าคอมมิชชันซ้ำ
+
+แสดงรายละเอียดเหตุผลที่สินค้าแต่ละตัวได้รับหรือไม่ได้รับการคัดเลือก
+
+---
+
+## 9. MODULE 05 — CONTENT INTELLIGENCE ENGINE
+
+สร้างระบบผลิตคอนเทนต์ภาษาไทยจากข้อมูลสินค้าที่ผ่านการตรวจสอบแล้ว
+
+รองรับ Content Template อย่างน้อย 6 รูปแบบ
+
+1. Product Showcase
+2. Product Demonstration
+3. Problem & Solution
+4. Top 3 Features
+5. Before & After
+6. Product Introduction
+
+ระบบต้องเลือก Template ที่เหมาะสมกับประเภทสินค้าและสื่อที่มีอยู่
+
+สร้างข้อมูลดังนี้
+
+- Target Audience
+- Customer Problem
+- Product Selling Point
+- Hook
+- Thai Script
+- Storyboard
+- Scene Description
+- Scene Duration
+- Subtitle
+- Caption
+- Hashtag
+- Call to Action
+
+ใช้ Template Engine และ Rule-based Logic ใน V1.0 เพื่อให้สามารถทำงานได้โดยไม่ต้องใช้ AI API
+
+ออกแบบ Adapter สำหรับเพิ่ม Local LLM ในอนาคต แต่ไม่บังคับติดตั้ง
+
+ห้ามสร้างรีวิวปลอม ประสบการณ์ใช้งานปลอม ผลลัพธ์ปลอม หรือกล่าวอ้างคุณสมบัติที่ไม่มีหลักฐาน
+
+Template ที่ต้องใช้การสาธิตหรือภาพ Before & After ต้องมีสื่อจริงที่เหมาะสม หากไม่มีให้เปลี่ยนไปใช้ Product Showcase
+
+---
+
+## 10. MODULE 06 — AUTOMATIC VIDEO PRODUCTION
+
+สร้าง Video Production Engine โดยใช้ Python และ FFmpeg
+
+### Video Specification
+
+| Parameter | Specification |
+|---|---|
+| Resolution | 1080 × 1920 |
+| Aspect Ratio | 9:16 |
+| Frame Rate | 30 FPS |
+| Duration | 20–40 Seconds |
+| Format | MP4 |
+| Video Codec | H.264 |
+| Audio Codec | AAC |
+| Language | Thai |
+
+### Standard Video Timeline
+
+- 0–3 sec: Hook
+- 3–8 sec: Problem
+- 8–20 sec: Product Presentation
+- 20–26 sec: Product Benefit
+- 26–30 sec: Call to Action
+
+### Video Effects
+
+- Auto Zoom
+- Pan Effect
+- Fade In / Fade Out
+- Motion Text
+- Product Highlight
+- Smooth Transition
+- Dynamic Background
+- Animated CTA
+- Auto Subtitle
+- Background Music
+- Voice-over
+
+ระบบต้องใช้เฉพาะรูปภาพ วิดีโอ เพลง และเสียงที่มีสิทธิ์นำมาใช้เชิงพาณิชย์
+
+ห้ามนำวิดีโอของ Affiliate คนอื่นมาคัดลอกหรือแก้ไขโดยไม่ได้รับอนุญาต
+
+รองรับการสร้างวิดีโอจากภาพนิ่งหลายภาพ และคลิปสาธิตสินค้าจริง
+
+รองรับการเปลี่ยน Template และสร้างวิดีโอใหม่เฉพาะส่วนที่จำเป็น
+
+สร้าง Video Preview และ Thumbnail อัตโนมัติ
+
+V1.0 ใช้การตัดต่อและ Motion Graphics ไม่ใช่ Generative Video Model
+
+---
+
+## 11. MODULE 07 — THAI VOICE & SUBTITLE
+
+สร้างระบบจัดการเสียงพากย์ภาษาไทย
+
+รองรับ
+
+- Male Voice
+- Female Voice
+- Voice Speed
+- Voice Volume
+- Audio Normalization
+- Background Music Volume
+- Import Recorded Voice
+- Local TTS Adapter
+- External TTS Adapter
+
+ตั้งค่าเริ่มต้นให้ใช้เครื่องมือที่มีสิทธิ์ใช้งานเชิงพาณิชย์และไม่มีค่า API หากมีเครื่องมือดังกล่าวพร้อมใช้งาน
+
+หากไม่มี TTS ที่พร้อมใช้งาน ให้แจ้งผู้ใช้หรือรองรับการนำเข้าเสียงบันทึกแทน
+
+สร้าง Subtitle ตามความยาวเสียงจริง
+
+รองรับ SRT และ Burn-in Subtitle
+
+ตรวจสอบภาษาไทยไม่ให้แสดงผลเป็นสี่เหลี่ยมหรืออักขระผิดปกติ
+
+---
+
+## 12. MODULE 08 — ARTIFICIAL NEURAL NETWORK
+
+พัฒนาระบบ Artificial Neural Network ด้วย PyTorch สำหรับเรียนรู้ประสิทธิภาพของสินค้าและคอนเทนต์
+
+### Input Features
+
+- Product Price
+- Extra Commission
+- Total Commission
+- Rating
+- Sold Count
+- Product Category
+- Content Style
+- Hook Type
+- Video Duration
+- Posting Time
+
+### Initial Neural Network Architecture
+
+- Input Layer: Dynamic Feature Size
+- Hidden Layer 1: 64 Neurons
+- Hidden Layer 2: 32 Neurons
+- Hidden Layer 3: 16 Neurons
+- Activation: ReLU
+- Dropout: 0.2
+- Output Heads: CTR, Conversion Rate, Expected Commission
+
+กำหนดค่า Loss Function ให้เหมาะกับแต่ละ Output
+
+รองรับ Feature Normalization และ Categorical Encoding
+
+### Training Requirements
+
+- Supervised Learning
+- Training Dataset
+- Validation Dataset
+- Test Dataset
+- Backpropagation
+- Loss Monitoring
+- Early Stopping
+- Overfitting Protection
+- Model Checkpoint
+- Model Version Control
+- Automatic Retraining
+- Model Rollback
+
+ใช้ข้อมูลยอดขายและผลการโพสต์จริงที่สามารถจับคู่กลับไปยังสินค้าและวิดีโอได้เท่านั้น
+
+แยก Dataset ตามช่วงเวลาเพื่อป้องกัน Data Leakage
+
+หากไม่มีข้อมูลจริงเพียงพอ ให้แสดง
+
+MODEL STATUS: NOT TRAINED
+
+และใช้ Rule-based Scoring แทน
+
+ห้ามสร้างคะแนนความแม่นยำปลอม ห้ามรายงานว่า AI เรียนรู้สำเร็จจากข้อมูลจำลอง
+
+อนุญาตให้ใช้ Synthetic Dataset เฉพาะสำหรับ Unit Test โดยต้องแยกออกจากฐานข้อมูลจริง
+
+---
+
+## 13. MODULE 09 — CONTINUOUS LEARNING ENGINE
+
+เตรียมระบบ Feedback Loop สำหรับนำเข้าข้อมูลหลังจากโพสต์วิดีโอ
+
+รองรับข้อมูล
+
+- Video ID
+- Product ID
+- Views
+- Clicks
+- Orders
+- Confirmed Commission
+- Cancelled Orders
+- Video Production Cost
+- Posting Date
+- Content Template
+- Conversion Rate
+- Net Profit
+
+วิเคราะห์ผลเพื่อปรับปรุง
+
+- Product Ranking
+- Product Category Selection
+- Hook Selection
+- Video Template Selection
+- Video Duration
+- Expected Commission
+- Profit Optimization
+
+ระบบต้องเปรียบเทียบ ANN กับ Rule-based Baseline ก่อนเปิดใช้งานโมเดลจริง
+
+เปิดใช้งานโมเดลใหม่เฉพาะเมื่อผ่าน Validation และมีประสิทธิภาพที่เหมาะสมกับข้อมูลจริง
+
+---
+
+## 14. MODULE 10 — SUPERVISOR & VERIFICATION
+
+สร้าง Independent Supervisor Engine สำหรับตรวจสอบทุก Module
+
+Supervisor ต้องตรวจสอบ
+
+- Module Readiness
+- Input Data
+- Output Data
+- Processing Status
+- Product Identity
+- Product Media Mapping
+- Commission Validity
+- Media Permission
+- Content Accuracy
+- Video Quality
+- Audio Quality
+- Subtitle Accuracy
+- Affiliate Link Mapping
+- Duplicate Video
+- Processing Time
+- Error Status
+- Resource Usage
+
+เมื่อเกิดข้อผิดพลาด ต้องแสดง
+
+- Module ที่เกิดปัญหา
+- Error Code
+- Root Cause ที่ตรวจพบ
+- ข้อมูลที่เกี่ยวข้อง
+- ขั้นตอนที่กำลังทำงาน
+- ระยะเวลาที่ใช้
+- วิธีแก้ไข
+- Retry Count
+- Recommended Next Action
+
+รองรับ Automatic Recovery เฉพาะข้อผิดพลาดที่สามารถแก้ไขได้อย่างปลอดภัย
+
+ตั้งค่า Retry Limit เริ่มต้น 3 ครั้ง
+
+หากยังแก้ไขไม่ได้ ให้เปลี่ยนสถานะเป็น HOLD และดำเนินการรายการถัดไปตาม Setting
+
+Supervisor ต้องแยกผลตรวจจริงออกจากรายการที่ต้องให้มนุษย์ตรวจสอบ
+
+---
+
+## 15. MODULE 11 — 3D LIVE NEURAL BRAIN
+
+สร้าง Interactive 3D Neural Brain Monitor ด้วย Three.js
+
+ออกแบบให้เหมือนศูนย์ควบคุมระบบ Artificial Intelligence
+
+ประกอบด้วย Node ดังนี้
+
+- Central Intelligence
+- Extra Comm Hunter
+- Product Identification
+- Knowledge Network
+- Product Ranking
+- Content Intelligence
+- Voice Generator
+- Subtitle Generator
+- Video Production
+- Supervisor
+- Export Engine
+- Learning Engine
+- Neural Network
+
+### Node Status Color
+
+- Gray: Standby
+- Blue: Processing
+- Green: Completed
+- Orange: Waiting
+- Yellow: Warning
+- Red: Error
+- Purple: Learning
+
+ต้องรองรับ
+
+- Rotate 360 Degrees
+- Zoom In / Out
+- Full Screen
+- Clickable Node
+- Live Data Flow
+- Animated Connection
+- Processing Progress
+- Current Process
+- Next Process
+- Execution Time
+- Error Highlight
+- Supervisor Inspection
+
+เมื่อคลิก Node ต้องสามารถดูข้อมูล Input, Output, Log และสถานะการทำงานจริงได้
+
+ห้ามสร้าง Animation เพื่อทำให้ดูเหมือนกำลังประมวลผลหากไม่มีการทำงานจริง
+
+เชื่อมต่อสถานะด้วย WebSocket หรือกลไก Live Event ที่เหมาะสม
+
+แยก Workflow Neural Map ออกจาก ANN Training Monitor อย่างชัดเจน
+
+---
+
+## 16. MODULE 12 — ANN TRAINING MONITOR
+
+สร้างหน้า Monitor สำหรับ Neural Network โดยเฉพาะ
+
+แสดง
+
+- Model Architecture
+- Input Layer
+- Hidden Layers
+- Output Layer
+- Connection Weights
+- Current Epoch
+- Total Epoch
+- Training Loss
+- Validation Loss
+- Prediction Error
+- Dataset Size
+- Training Speed
+- Model Version
+- Training Status
+- Overfitting Warning
+
+แสดงข้อมูลจากการ Train จริงเท่านั้น
+
+สามารถคลิก Layer เพื่อดูรายละเอียดได้
+
+หากยังไม่มี Dataset ให้แสดงสถานะ WAITING FOR TRAINING DATA
+
+---
+
+## 17. USER INTERFACE DESIGN
+
+ออกแบบ UI แบบ Professional Industrial AI Control Center
+
+Theme:
+
+- Dark Mode
+- Background: Dark Navy / Black
+- Primary Color: Shopee Orange
+- AI Color: Neon Blue
+- Success Color: Green
+- Warning Color: Yellow
+- Error Color: Red
+
+สร้าง Navigation Menu ดังนี้
+
+1. Overview Dashboard
+2. One Click Automation
+3. Extra Comm Hunter
+4. Product Manager
+5. Product Knowledge Network
+6. Product Intelligence
+7. Video Studio
+8. Video Preview
+9. Production Queue
+10. 3D Live Neural Brain
+11. Supervisor Monitor
+12. Neural Network Training
+13. Performance Analytics
+14. Output Library
+15. Diagnostic Center
+16. System Settings
+
+ออกแบบให้ผู้ใช้งานไม่จำเป็นต้องมีความรู้เกี่ยวกับ Python หรือ AI
+
+หน้า Main Dashboard ต้องมีปุ่ม START ขนาดใหญ่ และแสดงขั้นตอนปัจจุบัน ขั้นตอนถัดไป Progress และปัญหาที่เกิดขึ้นอย่างชัดเจน
+
+---
+
+## 18. DATABASE DESIGN
+
+ใช้ SQLite เป็น Central Database
+
+สร้างตารางอย่างน้อยดังนี้
+
+- products
+- product_sources
+- product_media
+- extra_comm_offers
+- affiliate_links
+- product_scores
+- content_templates
+- scripts
+- storyboards
+- production_jobs
+- video_outputs
+- quality_checks
+- sales_performance
+- training_dataset
+- model_versions
+- training_history
+- system_events
+- error_logs
+- system_settings
+
+รองรับ Database Migration
+
+รองรับ Backup และ Restore
+
+ป้องกันข้อมูลซ้ำด้วย Unique Product Key
+
+บันทึก Source และ Timestamp ของข้อมูลสำคัญทุกตัว
+
+---
+
+## 19. OUTPUT FILE STRUCTURE
+
+จัดเก็บไฟล์แยกตามสินค้าและ Job ID
+
+Output/
+
+- ShopID_ItemID/
+  - Job_ID/
+    - product.json
+    - source_manifest.json
+    - product_images/
+    - product_videos/
+    - script.txt
+    - storyboard.json
+    - voice.wav
+    - subtitle.srt
+    - video.mp4
+    - thumbnail.jpg
+    - caption.txt
+    - hashtags.txt
+    - affiliate_link.txt
+    - qc_report.json
+    - production_report.json
+
+ทุกวิดีโอต้องสามารถตรวจสอบย้อนกลับไปยัง Shop ID, Item ID, ข้อมูลสินค้า และสื่อต้นฉบับได้
+
+---
+
+## 20. DIAGNOSTIC REPORT
+
+สร้างระบบ Export Diagnostic Report เป็น JSON สำหรับส่งให้ Claude หรือ GPT วิเคราะห์ปัญหา
+
+ชื่อไฟล์:
+
+Shopee_AI_Factory_Diagnostic.json
+
+ภายในต้องประกอบด้วย
+
+- Application Version
+- OS Information
+- CPU Information
+- RAM Usage
+- GPU Information
+- FFmpeg Status
+- Python Environment
+- Dependency Status
+- Database Status
+- Data Connector Status
+- Active Module
+- Current Step
+- Next Step
+- Execution Time
+- Error History
+- Retry History
+- Production History
+- Neural Network Status
+- Training Status
+- Supervisor Findings
+
+ห้าม Export Password, API Secret, Session Token หรือข้อมูลที่ใช้เข้าถึงบัญชี
+
+---
+
+## 21. TECHNOLOGY STACK
+
+ใช้เทคโนโลยีดังนี้
+
+- Python
+- FastAPI
+- React
+- TypeScript
+- Three.js
+- SQLite
+- SQLAlchemy
+- FFmpeg
+- PyTorch
+- Scikit-learn
+- Pandas
+- NumPy
+- OpenPyXL
+- WebSocket
+- APScheduler
+- Pydantic
+- Pytest
+
+เลือก Dependency ที่จำเป็นจริงและเข้ากันได้กับ Windows
+
+ไม่จำเป็นต้องติดตั้ง PyTorch หรือโมเดลขนาดใหญ่ก่อนเริ่มใช้ Video Factory หากยังไม่ได้ใช้ฟังก์ชัน ANN
+
+รองรับ CPU Mode เป็นค่าเริ่มต้น
+
+รองรับ GPU Acceleration เมื่อ Hardware และ Software พร้อมใช้งาน
+
+---
+
+## 22. COST CONTROL REQUIREMENTS
+
+โปรแกรมต้องสามารถทำงานได้โดยไม่ต้องเปิด Claude Code หลังติดตั้งเสร็จ
+
+ข้อกำหนดด้านต้นทุน
+
+- Claude API: Not Required
+- GPT API: Not Required
+- Paid AI API: Not Required
+- Generative Video API: Not Required
+- Local Database
+- Local Video Rendering
+- Local Neural Network Training
+
+หาก Module ใดต้องเสียค่าใช้จ่ายเพิ่มเติม ให้ปิดไว้เป็นค่าเริ่มต้น และแจ้งผู้ใช้ก่อนเปิดใช้งาน
+
+---
+
+## 23. INSTALLATION PACKAGE
+
+สร้าง Project Structure ที่เป็นระเบียบ พร้อมไฟล์
+
+- install.bat
+- start.bat
+- stop.bat
+- check_system.bat
+- repair.bat
+- backup.bat
+- restore.bat
+- requirements.txt
+- requirements-ai.txt
+- config.json
+- .env.example
+- README.md
+- CLAUDE.md
+- CHANGELOG.md
+- USER_MANUAL.md
+- SYSTEM_ARCHITECTURE.md
+- TEST_REPORT.md
+
+install.bat ต้องตรวจสอบ
+
+- Python
+- Virtual Environment
+- Node.js
+- FFmpeg
+- Dependencies
+- Database
+- Available Disk Space
+
+หากติดตั้งไม่สำเร็จ ให้แสดงข้อความและวิธีแก้ไขที่ชัดเจน
+
+start.bat ต้องสามารถเปิด Backend และ Frontend ได้จากคำสั่งเดียว
+
+---
+
+## 24. DEVELOPMENT ROADMAP
+
+พัฒนาตามลำดับดังนี้
+
+### Phase 1 — Foundation
+
+สร้าง Project Structure, Database, State Machine และ System Checker
+
+### Phase 2 — Product Hunter
+
+สร้าง CSV Import, Column Mapping, Product Identification และ Product Verification
+
+### Phase 3 — Intelligence
+
+สร้าง Product Knowledge Network, Product Scoring และ Content Template Engine
+
+### Phase 4 — Video Factory
+
+สร้าง Voice, Subtitle, Video Timeline, FFmpeg Rendering และ MP4 Export
+
+### Phase 5 — Supervisor
+
+สร้าง Quality Control, Error Detection, Retry, Recovery และ Diagnostic Export
+
+### Phase 6 — User Interface
+
+สร้าง Dashboard, Production Queue, Video Preview และ 3D Live Neural Brain
+
+### Phase 7 — Artificial Neural Network
+
+สร้าง ANN Architecture, Dataset Manager, Training Pipeline และ Training Monitor
+
+### Phase 8 — Integration
+
+เชื่อมต่อทุก Module เข้ากับ One Click Automation
+
+### Phase 9 — Testing
+
+ดำเนินการ Unit Test, Integration Test และ End-to-End Test
+
+### Phase 10 — Release
+
+จัดทำโปรแกรมพร้อมติดตั้งและคู่มือใช้งาน
+
+---
+
+## 25. ACCEPTANCE CRITERIA
+
+โปรแกรมจะถือว่าผ่านการทดสอบเมื่อสามารถพิสูจน์ได้ว่า
+
+- สามารถเปิดโปรแกรมผ่าน start.bat ได้
+- นำเข้า CSV หรือ Excel ได้จริง
+- ตรวจสอบ Product Identity ได้
+- กรองสินค้า Extra Comm ได้จากข้อมูลที่ตรวจสอบแล้ว
+- จัดอันดับสินค้าตาม Algorithm ได้
+- ตรวจพบข้อมูลสินค้าที่ไม่ครบ
+- ตรวจพบสื่อที่ไม่พร้อมใช้งาน
+- สร้างบทพูดและ Storyboard ได้
+- สร้าง Subtitle ภาษาไทยได้
+- Render ไฟล์ MP4 จริงได้
+- เปิด Preview วิดีโอได้
+- จับคู่วิดีโอกับ Product ID ได้ถูกต้อง
+- Supervisor ตรวจพบข้อผิดพลาดได้
+- Retry และ Resume ได้
+- Export Diagnostic JSON ได้
+- Live Monitor แสดงสถานะจาก Backend จริง
+- โปรแกรมสามารถทำงานได้โดยไม่ต้องใช้ Claude API
+
+สร้างไฟล์วิดีโอตัวอย่างจริงอย่างน้อย 1 คลิปจากสื่อทดสอบที่มีสิทธิ์ใช้งาน
+
+แยก Demo Mode ออกจาก Production Mode อย่างชัดเจน
+
+หากยังไม่มีข้อมูลสินค้าจริงจาก Shopee ให้รายงานว่าการทดสอบเป็น Demo Test เท่านั้น
+
+---
+
+## 26. IMPORTANT DEVELOPMENT INSTRUCTIONS
+
+ก่อนเริ่มพัฒนา ให้ตรวจสอบ Environment และไฟล์ที่มีอยู่ทั้งหมด
+
+จัดทำ Implementation Plan แล้วลงมือสร้างโปรแกรมจริง
+
+ห้ามหยุดเพียงการอธิบาย System Architecture
+
+ห้ามสร้างเฉพาะ Frontend โดยไม่มี Backend ที่ทำงานจริง
+
+ห้ามใช้ Placeholder Function แล้วรายงานว่าระบบสมบูรณ์
+
+ห้ามสร้างผลการทดสอบปลอม
+
+ห้ามใช้ Private API หรือหลบเลี่ยงระบบรักษาความปลอดภัยของ Shopee
+
+ห้ามโพสต์ข้อมูลหรือวิดีโอไปยังบัญชีจริงโดยไม่ได้รับอนุญาต
+
+หากพบข้อจำกัด ให้บันทึกเป็น Blocker พร้อมแนวทางแก้ไข
+
+ทดสอบทุก Module ก่อนเชื่อมต่อเข้าระบบหลัก
+
+เมื่อพบ Bug ให้แก้ไขและทดสอบซ้ำ
+
+บันทึกความคืบหน้าลง DEVELOPMENT_STATUS.json เพื่อให้สามารถพัฒนาต่อใน Session ถัดไปได้
+
+เมื่อพัฒนาเสร็จ ให้สรุป
+
+1. สิ่งที่พัฒนาสำเร็จ
+2. สิ่งที่ทดสอบผ่าน
+3. สิ่งที่ยังทดสอบไม่ได้
+4. ข้อผิดพลาดที่แก้ไขแล้ว
+5. ข้อจำกัดของระบบ
+6. Hardware Requirement
+7. Software Requirement
+8. วิธีติดตั้ง
+9. วิธีเปิดใช้งาน
+10. วิธีนำเข้าข้อมูลสินค้า
+11. วิธีสร้างวิดีโอ
+12. ตำแหน่ง Output File
+13. ขั้นตอนพัฒนาต่อไป
+
+เริ่มดำเนินการสร้าง Shopee Extra Comm Neural AI Video Factory V1.0 ได้ทันที โดยให้ความสำคัญกับการทำงานจริง ความถูกต้อง และความเสถียร มากกว่าความสวยงามของ UI
+
+---
+
+## 27. FINAL RELEASE ZIP PACKAGE
+
+เมื่อพัฒนาโปรแกรมและทดสอบเสร็จเรียบร้อยแล้ว ให้จัดทำไฟล์ ZIP สำหรับส่งมอบโปรแกรมทั้งหมด
+
+ชื่อไฟล์:
+
+Shopee_Extra_Comm_Neural_AI_Video_Factory_V1.0.zip
+
+ภายใน ZIP ต้องประกอบด้วย
+
+- Full Source Code
+- Frontend และ Backend
+- Database Schema
+- AI และ Neural Network Engine
+- Video Production Engine
+- Configuration Files
+- install.bat
+- start.bat
+- stop.bat
+- check_system.bat
+- repair.bat
+- backup.bat
+- restore.bat
+- requirements.txt
+- requirements-ai.txt
+- README.md
+- USER_MANUAL.md
+- SYSTEM_ARCHITECTURE.md
+- CLAUDE.md
+- CHANGELOG.md
+- TEST_REPORT.md
+- DEVELOPMENT_STATUS.json
+- Sample Dataset (แยกข้อมูลทดสอบออกจากข้อมูลจริงอย่างชัดเจน)
+- Sample Output Video (ไฟล์ MP4 ที่สร้างจากโปรแกรมจริงและใช้สื่อที่มีสิทธิ์ใช้งาน)
+
+### REQUIREMENTS
+
+- สามารถแตกไฟล์ ZIP และติดตั้งบน Windows 10/11 ผ่าน install.bat
+- เปิดโปรแกรมผ่าน start.bat เพียงไฟล์เดียว
+- ไม่ต้องเปิด Claude Code ขณะใช้งานโปรแกรม
+- ไม่ต้องใช้ Claude API หรือ Paid AI API ในการทำงานตามขอบเขต V1.0
+- ห้ามรวม .venv, node_modules, Cache, API Secret, Password, Session Token, ข้อมูลบัญชีจริง หรือไฟล์ที่ไม่จำเป็น
+- ใช้ Relative Path เพื่อให้สามารถติดตั้งได้ทุก Drive รวมถึงโฟลเดอร์ที่มีช่องว่างในชื่อ
+- รวมไฟล์ .env.example และ Configuration ตัวอย่างที่ไม่มีข้อมูลลับ
+- ตรวจสอบความสมบูรณ์ของไฟล์ ZIP และรายการไฟล์ภายใน
+- ทดสอบแตกไฟล์และติดตั้งจาก ZIP ในโฟลเดอร์ใหม่ โดยไม่อาศัยไฟล์จากโฟลเดอร์พัฒนาเดิม
+- ทดสอบเปิดโปรแกรมและสร้างไฟล์ MP4 จากชุดข้อมูลทดสอบหลังการติดตั้ง หาก Environment รองรับ
+- ระบุ Version และ Release Note
+- ห้ามส่งมอบเฉพาะ Source Code บางส่วนโดยอ้างว่าเป็นโปรแกรมสมบูรณ์
+- ระบุผลการทดสอบและข้อจำกัดที่ยังแก้ไขไม่ได้ตามจริง หากไม่สามารถทดสอบบน Windows จริง ให้ระบุว่า NOT VERIFIED และระบุขั้นตอนที่ต้องทดสอบเพิ่มเติม
+- การเชื่อมต่อ Shopee API หรือ Product Feed ที่ยังไม่ได้รับสิทธิ์ต้องคงสถานะ NOT AUTHORIZED หรือ NOT CONFIGURED ตามจริง ไม่จำลองผลสำเร็จใน Production Mode
+- คงขอบเขต V1.0 เป็นระบบสร้างวิดีโอพร้อมข้อมูลสำหรับผู้ใช้งานโพสต์และปักตะกร้าด้วยตนเอง ไม่เปิด Auto Posting โดยไม่ได้รับอนุญาต
+
+เมื่อเสร็จสิ้น ให้ส่งมอบไฟล์ ZIP ที่สร้างขึ้นจริง พร้อมระบุตำแหน่งไฟล์ ขนาดไฟล์ Version วิธีติดตั้ง วิธีเปิดใช้งาน ผลการทดสอบ และข้อจำกัดที่ยังคงอยู่ให้ชัดเจน
+
+ห้ามหยุดเพียงการแสดงคำสั่งสำหรับสร้าง ZIP ต้องสร้างไฟล์ ZIP จริง ตรวจสอบความสมบูรณ์ และรายงานผลตามที่ตรวจสอบได้ หากมี Blocker ให้บันทึกใน TEST_REPORT.md และ DEVELOPMENT_STATUS.json โดยไม่อ้างว่างานที่ยังไม่ได้ทำเสร็จสมบูรณ์
